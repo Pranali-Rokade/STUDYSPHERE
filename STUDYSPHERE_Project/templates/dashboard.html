@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block heading %}Welcome to your study space{% endblock %}
+{% block content %}
+<section class="stats">
+<div class="stat"><span>Total tasks</span><strong>{{ stats.total }}</strong><small>All your study activities</small></div>
+<div class="stat"><span>Completed</span><strong>{{ stats.completed }}</strong><small>Tasks finished</small></div>
+<div class="stat"><span>To do</span><strong>{{ stats.pending }}</strong><small>Still in progress or pending</small></div>
+<div class="stat"><span>Subjects</span><strong>{{ stats.subjects }}</strong><small>Learning areas</small></div></section>
+<section class="panel progress"><div><span class="eyebrow">OVERALL PROGRESS</span><h2>{{ stats.percent }}% completed</h2><p>Keep moving forward, one task at a time.</p></div>
+<div class="track"><div style="width:{{ stats.percent }}%"></div></div></section>
+<section class="panel"><div class="panelhead"><div><span class="eyebrow">YOUR WORKLOAD</span><h2>Recent tasks</h2></div><a class="button" href="{{ url_for('task_list') }}">Manage tasks +</a></div>
+{% if tasks %}<div class="tablewrap"><table><tr><th>Task</th><th>Subject</th><th>Due date</th><th>Priority</th><th>Status</th></tr>
+{% for t in tasks %}<tr><td class="taskname">{{ t.title }}</td><td>{{ t.subject or 'Unassigned' }}</td><td>{{ t.due_date or '—' }}</td>
+<td><span class="pill {{ t.priority|lower }}">{{ t.priority }}</span></td><td><span class="pill status">{{ t.status }}</span></td></tr>{% endfor %}</table></div>
+{% else %}<p>No tasks yet. Add your first task to get started.</p>{% endif %}</section>
+{% endblock %}

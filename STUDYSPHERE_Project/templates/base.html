@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudySphere</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><aside class="sidebar"><div class="brand">◉ StudySphere</div><p class="tag">YOUR STUDY, ORGANIZED.</p>
+<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('task_list') }}">My Tasks</a>
+<a href="{{ url_for('subjects') }}">Subjects</a><a href="{{ url_for('export_csv') }}">Export CSV ↓</a>
+<div class="sidefoot">Student Productivity Planner<br>Local learning project</div></aside>
+<main class="main"><header><div><span class="eyebrow">STUDENT WORKSPACE</span><h1>{% block heading %}Dashboard{% endblock %}</h1></div>
+<div class="today">{{ today if today is defined else "" }}</div></header>
+{% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}<footer>StudySphere • Plan consistently. Learn confidently.</footer></main></body></html>

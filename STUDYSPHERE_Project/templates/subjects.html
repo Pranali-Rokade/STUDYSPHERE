@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block heading %}Subjects{% endblock %}{% block content %}
+<section class="panel"><span class="eyebrow">ORGANIZE YOUR LEARNING</span><h2>Add a subject</h2>
+<form method="post" class="subjectform"><input name="name" required placeholder="Subject name"><input type="color" name="color" value="#4f8cff"><button class="button">Add subject</button></form></section>
+<section class="subjectgrid">{% for s in subjects %}<div class="subjectcard"><div class="dot" style="background:{{ s.color }}"></div><h3>{{ s.name }}</h3><p>{{ s.task_count }} task(s)</p></div>{% else %}<p>No subjects yet.</p>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block heading %}My Tasks{% endblock %}{% block content %}
+<section class="panel"><span class="eyebrow">CREATE A STUDY ACTIVITY</span><h2>Add a new task</h2>
+<form method="post" class="formgrid"><label class="wide">Task title<input name="title" required placeholder="e.g. Practice Python loops"></label>
+<label>Subject<select name="subject_id"><option value="">Unassigned</option>{% for s in subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+<label>Due date<input type="date" name="due_date"></label><label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+<label>Status<select name="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+<label class="wide">Notes<textarea name="notes" rows="2" placeholder="Optional details"></textarea></label><button class="button">Add task</button></form></section>
+<section class="panel"><div class="panelhead"><h2>All tasks</h2><a href="{{ url_for('export_csv') }}">Download CSV ↓</a></div>
+<div class="tablewrap"><table><tr><th>Task</th><th>Subject</th><th>Due</th><th>Priority</th><th>Update status</th><th></th></tr>
+{% for t in tasks %}<tr><td class="taskname">{{ t.title }}{% if t.notes %}<small class="note">{{ t.notes }}</small>{% endif %}</td><td>{{ t.subject or '—' }}</td><td>{{ t.due_date or '—' }}</td>
+<td><span class="pill {{ t.priority|lower }}">{{ t.priority }}</span></td><td><form method="post" action="{{ url_for('update_status',task_id=t.id) }}" class="inline">
+<select name="status" onchange="this.form.submit()">{% for x in ['Pending','In Progress','Completed'] %}<option {% if t.status==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></form></td>
+<td><form method="post" action="{{ url_for('delete_task',task_id=t.id) }}" onsubmit="return confirm('Delete this task?')"><button class="delete">×</button></form></td></tr>
+{% else %}<tr><td colspan="6">No tasks found. Add one above.</td></tr>{% endfor %}</table></div></section>{% endblock %}
